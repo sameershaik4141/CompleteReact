@@ -1,5 +1,5 @@
 import styles from "./ButtonContainer.module.css";
-const ButtonsContainer = () => {
+const ButtonsContainer = ({ handleClick }) => {
   let buttonNames = [
     "C",
     "1",
@@ -22,7 +22,10 @@ const ButtonsContainer = () => {
   return (
     <div className={styles.buttonContainer}>
       {buttonNames.map((name) => (
-        <button key={name} className={styles.button}>
+        <button
+          key={name}
+          className={styles.button}
+          onClick={(event) => handleClick(event, name)}>
           {name}
         </button>
       ))}
